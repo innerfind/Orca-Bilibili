@@ -1,0 +1,93 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "bilibili-sidebar",
+  "name": "哔哩哔哩 Bilibili",
+  "version": "0.1.0",
+  "description": "在 Orca 侧栏刷 B 站（哔哩哔哩 / Bilibili），支持登录、播放视频、弹幕、搜索直达、本机稍后看、网页全屏、静音、专注模式与一键隐藏。非官方插件，通过本机 Edge 或 Chrome 访问 bilibili.com。",
+  "license": "MIT",
+  "icon": "assets/marketplace/icon.png",
+  "cover": {
+    "path": "assets/marketplace/cover.jpg",
+    "alt": "哔哩哔哩 Bilibili 侧栏，支持直达 BV 号视频、搜索、网页全屏与本机稍后看。右侧为虚构视频播放演示。"
+  },
+  "screenshots": [
+    {
+      "path": "assets/marketplace/browse.png",
+      "alt": "快速访问、窄栏内的演示视频播放与浅色稍后看列表。",
+      "caption": "输入关键词、BV 号或粘贴 B 站链接直达播放，用星标保存到本机稍后看。视频与收藏为演示内容。"
+    },
+    {
+      "path": "assets/marketplace/display.png",
+      "alt": "网页配色、缩放与亮度设置、专注模式，以及按 Esc 隐藏后显示的示例代码。",
+      "caption": "按 Alt+F 收起工具栏，按 Esc 静音暂停并隐藏侧栏。视频为演示内容。"
+    }
+  ],
+  "engines": { "orca": ">=1.4.291" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker/index.ts",
+  "contributes": {
+    "panels": [
+      {
+        "id": "bili",
+        "title": "Bilibili",
+        "ui": "html",
+        "icon": {
+          "mode": "fill",
+          "path": "M7.2 3.2a1 1 0 0 1 1.4 0L11 5.6h2l2.4-2.4a1 1 0 1 1 1.4 1.4L15.4 6H19a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h3.6L7.2 4.6a1 1 0 0 1 0-1.4ZM5 8a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5Zm3.8 3.2a1 1 0 0 1 1 1v2.2a1 1 0 1 1-2 0v-2.2a1 1 0 0 1 1-1Zm6.4 0a1 1 0 0 1 1 1v2.2a1 1 0 1 1-2 0v-2.2a1 1 0 0 1 1-1Z"
+        },
+        "entry": "src/panel/index.html"
+      }
+    ],
+    "commands": [
+      { "id": "biliSidebar.hide", "title": "Bilibili：隐藏 / 恢复" },
+      { "id": "biliSidebar.mute", "title": "Bilibili：静音 / 取消静音" },
+      { "id": "biliSidebar.stop", "title": "Bilibili：关闭后台浏览器" }
+    ],
+    "keybindings": [{ "command": "biliSidebar.hide", "key": "ctrl+alt+b" }],
+    "settings": [
+      {
+        "key": "startPage", "title": "启动页面", "type": "string", "default": "home",
+        "description": "仅“继续上次浏览”会保存最近的视频、番剧、直播、UP 主空间或搜索链接。不会恢复登录和私信页面。",
+        "enum": ["home", "popular", "dynamic", "history", "watchlater", "resume"],
+        "enumLabels": ["推荐首页", "热门", "动态", "历史记录", "稍后再看", "继续上次浏览"]
+      },
+      {
+        "key": "pageTheme", "title": "网页配色偏好", "type": "string", "default": "dark",
+        "description": "通过浏览器深色模式让白底网页转为深色护眼显示，视频画面、封面和二维码保持原色。",
+        "enum": ["dark", "light", "auto"], "enumLabels": ["深色（自动暗黑）", "浅色（网页原样）", "跟随 Orca"]
+      },
+      {
+        "key": "zoom", "title": "网页缩放（%）", "type": "integer", "default": 50,
+        "minimum": 35, "maximum": 120, "description": "B 站桌面端布局较宽，默认 50% 以适配侧栏；观看网页全屏视频时可适当放大。"
+      },
+      {
+        "key": "brightness", "title": "画面亮度（%）", "type": "integer", "default": 100,
+        "minimum": 30, "maximum": 100
+      },
+      { "key": "grayscale", "title": "灰度显示", "type": "boolean", "default": false },
+      {
+        "key": "maskStyle", "title": "隐藏时显示", "type": "string", "default": "code",
+        "enum": ["code", "log", "blank"], "enumLabels": ["示例代码", "模拟日志", "空白"]
+      },
+      {
+        "key": "frameQuality", "title": "画面质量", "type": "integer", "default": 82,
+        "minimum": 40, "maximum": 95, "description": "视频播放或图片密集时自动微调，以适应侧栏通信上限。"
+      },
+      {
+        "key": "maxFps", "title": "最高帧率", "type": "integer", "default": 15,
+        "minimum": 2, "maximum": 18, "description": "提高帧率可让视频播放更流畅，也会增加少量 CPU 占用。"
+      },
+      {
+        "key": "idleMinutes", "title": "无操作自动关闭（分钟）", "type": "integer", "default": 30,
+        "minimum": 5, "maximum": 240, "description": "暂停且无操作达到此时长后关闭后台浏览器，保留登录状态；正在播放视频时不会中断。"
+      },
+      {
+        "key": "browserPath", "title": "浏览器路径", "type": "string", "default": "", "maxLength": 1024,
+        "description": "留空自动查找 Edge / Chrome。仅填写可信浏览器的可执行文件绝对路径，重启后台浏览器生效。"
+      }
+    ]
+  },
+  "capabilities": [{ "kind": "storage:own" }, { "kind": "settings:own" }]
+}

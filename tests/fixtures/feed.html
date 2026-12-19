@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0e1015;color:#eef1f6;font:14px/1.5 "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:11px 16px;font-weight:650;font-size:15px;border-bottom:1px solid #20242d;background:#13161d}
+header span{margin-left:auto;font-size:12px;color:#8894a3;font-weight:400}
+header .brand{color:#fb7299;font-weight:700;letter-spacing:.02em}
+.player{position:relative;background:#05080d;overflow:hidden;border-bottom:1px solid #222630}
+.player svg.scene{display:block;width:100%;height:auto}
+.danmaku{position:absolute;inset:12px 16px auto;display:grid;gap:8px;pointer-events:none;font-size:13px;font-weight:600;text-shadow:0 1px 3px #000c}
+.dm1{justify-self:end;color:#ffffffeb}
+.dm2{justify-self:center;color:#72e3ffeb;transform:translateX(-28px)}
+.dm3{justify-self:start;color:#ffd4e1eb;transform:translateX(14px)}
+.ctrl{position:absolute;inset:auto 0 0 0;padding:24px 12px 8px;background:linear-gradient(transparent,#000000d4)}
+.bar{height:3px;background:#ffffff36;border-radius:2px;margin-bottom:8px;position:relative}
+.bar>i{display:block;width:44%;height:100%;background:#fb7299;border-radius:2px}
+.bar>b{position:absolute;left:44%;top:-3px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fb7299}
+.row{display:flex;align-items:center;gap:12px;font-size:12px;color:#eef2f8}
+.row svg{width:16px;height:16px;fill:currentColor;flex:none}
+.row .right{margin-left:auto;display:flex;gap:12px;align-items:center;color:#d6deea}
+.meta{padding:14px 16px;border-bottom:1px solid #20242d}
+h1{margin:0;font-size:17px;line-height:1.45;font-weight:650}
+.stats{display:flex;gap:14px;color:#8995a4;font-size:12px;margin-top:6px}
+.actions{display:flex;justify-content:space-between;padding:13px 4px 2px;color:#aeb9c7;font-size:12px}
+.actions span{display:flex;align-items:center;gap:5px}
+.actions .on{color:#fb7299}
+.actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.up{display:flex;align-items:center;gap:11px;padding:12px 16px;border-bottom:1px solid #20242d}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-content:center;background:linear-gradient(145deg,#3bbaff,#fb7299);font-weight:800;font-size:17px;color:#fff;flex:none}
+.up small{color:#8894a3;font-size:12px}
+.follow{margin-left:auto;background:#fb7299;color:#fff;padding:5px 14px;border-radius:16px;font-size:12px;font-weight:600}
+.reply{display:flex;gap:10px;padding:12px 16px;border-bottom:1px solid #1d2129}
+.reply .avatar{width:32px;height:32px;font-size:14px;background:linear-gradient(145deg,#6ecbff,#2f669f)}
+.reply p{margin:3px 0 0;color:#d6dce6;font-size:13px}
+</style>
+<body>
+<header><span class="brand">bilibili</span>视频详情<span>演示内容</span></header>
+<section class="player">
+  <svg class="scene" viewBox="0 0 400 225" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="sky" x2=".05" y2="1">
+        <stop stop-color="#071431"/><stop offset=".42" stop-color="#174a76"/><stop offset=".68" stop-color="#48bacc"/><stop offset="1" stop-color="#8ee8e9"/>
+      </linearGradient>
+      <radialGradient id="light"><stop stop-color="#cafcff" stop-opacity=".43"/><stop offset="1" stop-color="#c7e9fe" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="400" height="225" fill="url(#sky)"/>
+    <circle cx="272" cy="84" r="108" fill="url(#light)"/>
+    <circle cx="272" cy="84" r="28" fill="#e5faff"/>
+    <g id="stars"></g><g id="range"></g>
+  </svg>
+  <div class="danmaku">
+    <span class="dm1">用代码画出的潮汐线也太治愈了</span>
+    <span class="dm2">60fps 丝滑！在 Orca 侧栏看刚刚好</span>
+    <span class="dm3">已三连支持 UP 主</span>
+  </div>
+  <div class="ctrl">
+    <div class="bar"><i></i><b></b></div>
+    <div class="row">
+      <svg viewBox="0 0 24 24"><path d="M8 6.5v11l9.5-5.5Z"/></svg>
+      <span>01:24 / 04:18</span>
+      <div class="right"><span>弹幕 开</span><span>1080P</span><span>1.0x</span><span>网页全屏</span></div>
+    </div>
+  </div>
+</section>
+<section class="meta">
+  <h1>用几十行 SVG 画一座会呼吸的海岸线 · 创意编程实战</h1>
+  <div class="stats"><span>4.8 万播放</span><span>312 弹幕</span><span>今天 14:20</span></div>
+  <div class="actions">
+    <span class="on"><svg viewBox="0 0 24 24"><path d="M7 11v9H4v-9Zm4 9h6.5a2 2 0 0 0 2-1.7l1-6a2 2 0 0 0-2-2.3H14V5.5a1.5 1.5 0 0 0-3 0Z"/></svg>3,240</span>
+    <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12h6m-3-3v6"/></svg>1,850</span>
+    <span><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9Z"/></svg>2,610</span>
+    <span><svg viewBox="0 0 24 24"><path d="M15 5l5 5-5 5M20 10H9a5 5 0 0 0-5 5v4"/></svg>418</span>
+  </div>
+</section>
+<section class="up">
+  <div class="avatar">◒</div>
+  <div><strong>折线实验室</strong><br><small>1.9 万粉丝 · 视频 42</small></div>
+  <span class="follow">+ 关注</span>
+</section>
+<article class="reply">
+  <div class="avatar">⌁</div>
+  <div><strong>潮汐手记</strong> <small>· 18 分钟前</small><p>海面波纹的渐隐参数调得很细腻，窄栏下看代码和画面都很清楚。</p></div>
+</article>
+<article class="reply">
+  <div class="avatar" style="background:linear-gradient(#8e7dff,#273672)">∿</div>
+  <div><strong>像素散步</strong> <small>· 41 分钟前</small><p>按 Alt+W 切到网页全屏后画面铺满整个侧栏，配合 Esc 非常顺手。</p></div>
+</article>
+<script>
+const ns='http://www.w3.org/2000/svg'
+let seed=720
+function random(){seed=seed*16807%2147483647;return seed/2147483647}
+for(let i=0;i<180;i++){
+ const el=document.createElementNS(ns,'circle')
+ el.setAttribute('cx',random()*400);el.setAttribute('cy',random()*106)
+ el.setAttribute('r',.2+random()*.65);el.setAttribute('fill','#defbff');el.setAttribute('opacity',.25+random()*.75)
+ document.getElementById('stars').append(el)
+}
+const colors=['#266487','#18486f','#112f58','#102148','#0b1632']
+for(let j=0;j<5;j++){
+ for(let k=0;k<15;k++){
+  let d=''
+  for(let x=-1;x<=405;x+=1.5){
+   const a=x+k*1.6
+   const y=114+j*21+k*2.2+Math.sin(a/66+j*4)*20+Math.cos(a/32+j)*9+
+     (Math.sin(a/8+j*2)*2+Math.cos(a/3.8)*1.15+Math.sin(a/1.8+j)*.65)*(1-k/14)
+   d+=(d?'L':'M')+x+' '+y.toFixed(1)
+  }
+  const el=document.createElementNS(ns,'path')
+  if(!k){el.setAttribute('fill',colors[j]);d+='V240H-1Z'}
+  else el.setAttribute('fill','none')
+  el.setAttribute('d',d);el.setAttribute('stroke','#7becf9')
+  el.setAttribute('stroke-width',k?.45:.9)
+  el.setAttribute('stroke-opacity',k?.35*(1-k/15):.8)
+  document.getElementById('range').append(el)
+ }
+}
+</script>
+</body></html>
